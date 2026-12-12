@@ -1,0 +1,66 @@
+CIMENTACIONES | STUDY  
+
+CÓMO ABRIRLA
+  En la web: abre el enlace de la aplicación en el móvil o el ordenador.
+  En local: descarga los archivos y haz doble clic en index.html (no muevas estilo.css ni la carpeta js).
+
+CÓMO USARLA
+  1. Empieza por "Cómo es el examen": resume los dos exámenes anteriores (páginas 5-7).
+  2. APRENDER: cada tema tiene qué es, para qué sirve, cómo funciona, qué recordar,
+     fórmulas y tablas, ejemplo y preguntas de comprobación. Marca "estudiado" al terminar.
+  3. PRACTICAR: los ejercicios "Modelo examen" reproducen los problemas del examen 2 y la
+     curva granulométrica del examen 1 con otros números. Orden: ejemplo resuelto ->
+     guiado -> independiente.
+  4. Un ejercicio queda "dominado" con 3 aciertos seguidos sin ayuda, en momentos
+     separados 30 minutos o más.
+  5. SIMULACRO: tipo test (tu previsión), "Modelo examen 2" (15 preguntas, 4 teóricas y
+     11 de cálculo) y "Modelo examen 1" (parte teórica, 8 preguntas).
+  6. Las preguntas abiertas se corrigen buscando ideas clave; compara siempre con la
+     respuesta modelo y valora tú mismo.
+
+PROGRESO
+  Se guarda solo en tu navegador (localStorage). Cada persona tiene su propio progreso.
+  Si cambias de navegador o de dispositivo, usa "Exportar copia" e "Importar copia" en "Mi progreso".
+
+CRITERIO DE LA APP
+  - Prioridad: documentación del profesor (lo que pedirá en el examen).
+  - La normativa se usa para completar lo que falta y para comprobar.
+  - Cuando apuntes y normativa difieren, un recuadro indica: qué dicen los apuntes,
+    qué dice la norma, qué usa la app y qué hacer en el examen.
+
+FUENTES CONSULTADAS
+  - Documentos del profesor: EJEMPLO EXÁMENES, T1 SUELOS, T2 PREDIMENSIONADOS, T3 PIZARRAS.
+  - CTE Documento Básico SE-C Cimientos (codigotecnico.org):
+      tabla 2.1 (coeficientes de seguridad), tabla 2.2 (distorsión angular),
+      3.2.1 (mínimo 3 puntos, tablas 3.1 a 3.4, profundidad del reconocimiento),
+      3.2.2 (técnicas de prospección), 4.1.2 (zapatas combinadas y corridas),
+      4.1.3 (pozos), 4.2.3.1 (rozamiento terreno-cimiento), 4.3.4.2 (roca como suelo),
+      5.1.2.2.4 y 5.1.2.2.5 (pilotes aislados y arriostramiento), 5.3.4.1.4 (efecto grupo),
+      6.3.3.2.3 (deslizamiento de muros), tabla D.18 (ensayos de laboratorio).
+  - Código Estructural, Real Decreto 470/2021 (BOE-A-2021-13681, BOE nº 190, 10/08/2021;
+    corrección de errores BOE-A-2024-1989): art. 27 (exposición), tabla 43.2.1.b,
+    art. 44.2.1.1 (recubrimiento contra el terreno), Anejo 19: 8.4 (anclaje y
+    adherencia, figura A19.8.2), 8.7 (solapes), 9.2.1.1 (armadura mínima), 9.6 (muros).
+
+DISCREPANCIAS RESUELTAS
+  - Rozamiento al deslizamiento: se usa la fórmula que el profesor manda memorizar,
+    ΣV·tan(2φ/3) + c·Aef. El CTE da δ = 3/4·φ' y a' = 0 en zapatas, y δ = 2/3·φ' con
+    c* = 0,5·c' en muros. Esto se explica en la app.
+  - Armado mínimo 1,23 ‰: procede del Código Estructural (Anejo 19, 9.2.1.1, HA-25 y
+    B500). En la pizarra, el "123 mm²" es una errata de un cero: el valor correcto es
+    1.230 mm², y la conclusión de la pizarra sigue siendo válida.
+  - Roca considerada como suelo: la diapositiva tiene los signos invertidos; el CTE dice
+    qu < 2,5 MPa, RQD < 25 o meteorización mayor que IV.
+  - Número mínimo de reconocimientos, distancias y profundidades, ensayos de corte directo
+    y edométrico, anclaje, solape y adherencia: completados con CTE y Código Estructural.
+  - Recubrimiento contra el terreno 70 mm: confirmado en el Código Estructural.
+
+PENDIENTE DE CONFIRMAR CON EL PROFESOR
+  - Ancho de zapata de muro en ménsula: 2/3·H (T2) o 3·H/4 (T1). No hay regla normativa;
+    ningún ejercicio depende de ello.
+  - Canto de losa: los textos dicen 1,5·√N; en la pizarra el coeficiente se lee peor.
+    La app usa 1,5.
+  - Arrancamiento de pilotes: el profesor usa 0,70·Qf; el CTE da γR = 3,5. La app usa 0,70.
+  - Puntera: si quiere armado mínimo también en la cara superior (comprimida).
+  - Si en muros quiere el 0,5·c del CTE en lugar de c.
+  - Formato del próximo examen: los dos anteriores no tienen preguntas tipo test.
