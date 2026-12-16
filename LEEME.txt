@@ -1,8 +1,30 @@
-CIMENTACIONES | STUDY  
+CIMENTACIONES | STUDY  (versión revisada)
+
+ÚLTIMA ACTUALIZACIÓN: SIMBOLOGÍA Y NOMENCLATURA
+  - Cada tema (los 17) tiene un desplegable «SIMBOLOGÍA Y NOMENCLATURA» justo antes de
+    «Cómo funciona», para conocer las letras antes de ver las fórmulas. Está cerrado por
+    defecto; si lo abres, la app recuerda tu preferencia. Tabla: símbolo, significado, qué
+    representa y unidad.
+  - Notación: primero la del profesor (σ, Y/γ, Ø/Θ/φ, S/A, Nek/Med, Us, Rpd, B*, etc.); entre
+    paréntesis, otras formas habituales. Donde una letra tiene varios usos (B, H, γc, δ, Cu) se
+    avisa en una nota.
+  - Los ejercicios (ejemplo resuelto y guiado) y la biblioteca de fórmulas muestran ahora
+    «Símbolos que intervienen» antes de la fórmula, tomados de la leyenda del tema.
+  - Tema 14: sección nueva «Nomenclatura del hormigón y del acero»: formato T-R/C/TM/A
+    (HA-25/F/20/XC2), clases de exposición, consistencias, otros ejemplos, B 500 S, B 500 SD,
+    B 500 T, límite elástico característico, anclaje, solape y adherencia, y ejercicios de lectura.
+  - 14 preguntas test y 2 abiertas nuevas sobre nomenclatura (total: 144 test y 24 abiertas).
+    Las preguntas y los resultados que ya tenías se conservan.
+  - Fuentes de esta actualización: Código Estructural (RD 470/2021): art. 27.1 (tabla 27.1.a,
+    clases de exposición), art. 33.3–33.6 (resistencia, consistencia y tipificación T-R/C/TM/A),
+    art. 34.1–34.3 (tablas 34.2.a y 34.3, aceros B 400/500 S, SD y T), Anejo 19 apartados 8.4 y
+    8.7 (anclaje, adherencia y solape); y los documentos de la asignatura (T1, T2, T3 y la lista
+    de preguntas prioritarias). No he usado el documento «INFO BASE»: no estaba entre los cuatro
+    archivos que me diste.
 
 CÓMO ABRIRLA
-  En la web: abre el enlace de la aplicación en el móvil o el ordenador.
-  En local: descarga los archivos y haz doble clic en index.html (no muevas estilo.css ni la carpeta js).
+  Doble clic en index.html (Google Chrome). No necesita instalación, servidor ni Internet.
+  No muevas index.html fuera de esta carpeta: necesita estilo.css y la carpeta js.
 
 CÓMO USARLA
   1. Empieza por "Cómo es el examen": resume los dos exámenes anteriores (páginas 5-7).
@@ -19,8 +41,9 @@ CÓMO USARLA
      respuesta modelo y valora tú mismo.
 
 PROGRESO
-  Se guarda solo en tu navegador (localStorage). Cada persona tiene su propio progreso.
-  Si cambias de navegador o de dispositivo, usa "Exportar copia" e "Importar copia" en "Mi progreso".
+  Se guarda en Chrome (localStorage) al usar el archivo index.html de esta carpeta.
+  Usa siempre el mismo Chrome y el mismo archivo. En "Mi progreso" puedes exportar e
+  importar una copia de seguridad.
 
 CRITERIO DE LA APP
   - Prioridad: documentación del profesor (lo que pedirá en el examen).

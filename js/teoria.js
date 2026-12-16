@@ -1,4 +1,4 @@
-// Teoría extraída de: T1 SUELOS (diapositivas), T2 PREDIMENSIONADOS, T3 PIZARRAS y la lista de preguntas prioritarias.
+// Teoría extraída de: T1 SUELOS, T2 PREDIMENSIONADOS, T3 PIZARRAS y la lista de preguntas prioritarias.
 const T = (cab, filas) => '<div class="scroll"><table><tr>' + cab.map(c => '<th>' + c + '</th>').join('') + '</tr>' +
   filas.map(f => '<tr>' + f.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</table></div>';
 const F = s => '<div class="formula">' + s + '</div>';
@@ -263,8 +263,7 @@ const TEMAS = [
 {id:'t14', dia:4, t:'Materiales, durabilidad y recubrimientos',
  que:'Cómo se «llaman» el hormigón y el acero, y cuánto hormigón debe tapar las barras.',
  para:'Que la cimentación resista y no se corroa.',
- como: `${F('HA-25 / F / 40 / XC2')}${T(['Parte','Significado'],[['HA / HM','Hormigón armado / en masa'],['25','fck, resistencia a compresión sin minorar (N/mm²)'],['F','Consistencia: F fluida, B blanda, P plástica, S seca'],['40','Tamaño máximo del árido (mm): 40 cimentación, 20 resto, 80 ciclópeos'],['XC2','Clase de exposición (ambiente); la habitual en cimentaciones']])}
- ${F('B-500 S')}${T(['Parte','Significado'],[['B','Acero de armar no pretensado'],['500','fyk, resistencia a tracción sin minorar (N/mm²)'],['S / SD / T','Soldable / soldable y especialmente dúctil (sísmico) / alambres de malla']])}
+ como: `<p><b>Cómo se leen las designaciones</b> (HA-25/F/20/XC2 para el hormigón y B 500 S para el acero) se explica letra a letra en la sección «Nomenclatura del hormigón y del acero», justo encima.</p>
  <p><b>Ambientes:</b> XA1, XA2, XA3 = agresividad química creciente del terreno. Un ambiente agresivo obliga a más resistencia del hormigón (y cemento apropiado) y a mayores recubrimientos.</p>
  <p><b>Recubrimiento</b> (de la cara del hormigón al borde de la 1ª armadura): simplificado 50 mm sin contacto con el terreno; 70 mm en contacto directo.</p>`,
  alt:'La etiqueta del hormigón es como la de un producto: tipo, fuerza, cómo fluye, tamaño de piedra y ambiente que soporta.',

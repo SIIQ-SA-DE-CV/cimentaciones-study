@@ -31,3 +31,22 @@ ol.pasos li{margin-bottom:10px}
 .nums{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.nums button{padding:2px 9px;font-size:13px}.nums button.resp{background:#eef3fb}.nums button.act{border-color:var(--a);border-width:2px}
 details summary{cursor:pointer;color:var(--a);margin:8px 0}
 .grande{font-size:42px;font-weight:700}
+/* ---- Simbología y nomenclatura ---- */
+.sim{font-family:Consolas,"Cascadia Mono",monospace;font-weight:600;color:var(--a);background:#eef3fb;border:1px solid #d3def0;border-radius:4px;padding:0 6px;white-space:nowrap}
+details.simb{background:#fff;border:1px solid var(--l);border-left:3px solid var(--a);border-radius:8px;padding:12px 20px;margin:0 0 14px}
+details.simb>summary{cursor:pointer;color:var(--t);font-weight:600;letter-spacing:.04em;margin:0}
+details.simb>summary .n{font-weight:400;color:var(--g);font-size:13px;letter-spacing:0;margin-left:8px}
+details.simb[open]>summary{margin-bottom:8px}
+details.simb p.mini{color:var(--g);font-size:14px;margin:0 0 8px}
+table.tsimb td:first-child{white-space:nowrap}
+table.tsimb td:last-child{white-space:nowrap;color:var(--g)}
+ul.lsimb{margin:6px 0 0;padding-left:20px}ul.lsimb li{margin:3px 0}
+@media (max-width:640px){
+  .scroll:has(table.tsimb){overflow-x:visible}
+  table.tsimb,table.tsimb tbody,table.tsimb tr,table.tsimb td{display:block;width:100%}
+  table.tsimb tr:first-child{display:none}
+  table.tsimb tr{border-bottom:1px solid var(--l);padding:8px 0}
+  table.tsimb td{border:0;padding:2px 0;white-space:normal!important}
+  table.tsimb td[data-l]::before{content:attr(data-l) ": ";color:var(--g);font-size:12px}
+  details.simb{padding:12px 14px}
+}

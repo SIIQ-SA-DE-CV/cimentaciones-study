@@ -72,13 +72,15 @@ function desarrollo(sol){
   <li><b>Qué me preguntan:</b> ${sol.pide}</li>
   <li><b>Qué datos me dan:</b> ${sol.datos.join(' · ')}</li>
   <li><b>Qué tengo que calcular:</b> ${sol.pasos.map(p=>p.q).join(' → ')}</li>
-  <li><b>Fórmula y por qué:</b><div class="formula">${sol.formula}</div>${sol.porque}</li>
+  <li><b>Por qué esta fórmula:</b> ${sol.porque}</li>
+  <li><b>Símbolos que intervienen:</b>${listaSimb(sol, sol.tema)}</li>
+  <li><b>Fórmula:</b><div class="formula">${sol.formula}</div></li>
   <li><b>Sustitución de valores y operaciones paso a paso:</b>${sol.pasos.map(p=>`<div class="formula">${p.q}: ${p.calc} = <b>${fv(p)}</b></div>`).join('')}</li>
   </ol>
   <p><b>7. Resultado:</b> ${sol.pasos.filter(p=>p.f).map(p=>`${p.q}: <b>${fv(p)}</b>`).join(' · ')}</p>
   <p><b>8. Interpretación:</b> ${sol.interp}</p>`;
 }
-const gen = ej => { const p = ej.rand(); return ej.solve(p); };
+const gen = ej => { const p = ej.rand(); const s = ej.solve(p); s.tema = ej.t; return s; };
 
 /* ---------- componentes: test y abierta ---------- */
 function testBox(el, q, alResponder){
@@ -142,6 +144,40 @@ function aprender(){
 }
 function examen(){ $app.innerHTML = '<h1>Cómo es el examen</h1><p class="sub">Análisis de las páginas 5–7 de EJEMPLO EXÁMENES.</p><div class="card">' + EXAMEN + '</div><div class="fila"><a class="btn p" href="#simulacro">Hacer un simulacro</a><a class="btn" href="#practicar">Ejercicios modelo de examen</a></div>'; }
 function fuentes(){ $app.innerHTML = '<h1>Fuentes y normativa</h1><div class="card">' + FUENTES + '</div>'; }
+/* ---------- simbología ---------- */
+function simbHTML(id){
+  const filas = SIMB[id] || [], notas = SIMB_NOTAS[id] || [];
+  if(!filas.length) return '';
+  const abierta = S.ui && S.ui.simb ? ' open' : '';
+  return `<details class="simb" id="simb"${abierta}><summary>SIMBOLOGÍA Y NOMENCLATURA <span class="n">${filas.length} símbolos · pulsa para abrir o cerrar</span></summary>
+  <p class="mini">Antes de leer las fórmulas: qué es cada letra. Con la notación de tu profesor (entre paréntesis, otras formas de escribirlo).</p>
+  <div class="scroll"><table class="tsimb"><tr><th>Símbolo</th><th>Significado</th><th>Qué representa</th><th>Unidad</th></tr>${filas.map(r=>`<tr><td><span class="sim">${esc(r[0])}</span></td><td data-l="Significado">${r[1]}</td><td data-l="Qué representa">${r[2]}</td><td data-l="Unidad">${r[3]}</td></tr>`).join('')}</table></div>
+  ${notas.map(n=>`<p class="nota">${n}</p>`).join('')}</details>`;
+}
+// símbolos de un ejercicio: se buscan en la leyenda de su tema (y, si faltan, en las demás)
+function tokensDe(celda){ return celda.replace(/\s*\(.*?\)/g,'').split(/\s*[\/,·]\s*/).map(x=>x.trim()).filter(x=>x && !/\s/.test(x)); }
+function aparece(tok, texto){ const e = tok.replace(/[.*+?^${}()|[\]\\]/g,'\\function verTema(id){'); return new RegExp('(?<![A-Za-zΑ-ωΣΔ0-9_′])'+e+'(?![A-Za-zΑ-ωΣΔ0-9_′])').test(texto); }
+function simbolosDe(formula, temaId){
+  const txt = formula.replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+  const vistos = new Set(), out = [];
+  const orden = [temaId].concat(Object.keys(SIMB).filter(k=>k!==temaId));
+  for(const k of orden) for(const r of SIMB[k]){
+    const toks = tokensDe(r[0]); const hit = toks.filter(t=>aparece(t,txt)); if(!hit.length) continue;
+    const clave = toks[0]; if(vistos.has(clave)) continue;
+    if(k!==temaId && !hit.some(t=>t.length>=2)) continue;   // las letras sueltas solo de la leyenda del propio tema
+    vistos.add(clave); out.push(r);
+  }
+  return out;
+}
+function mejorTema(formula){
+  let mejor = 't1', max = -1;
+  for(const k of Object.keys(SIMB)){ const n = simbolosDe(formula, k).filter(r=>SIMB[k].includes(r)).length; if(n>max){ max=n; mejor=k; } }
+  return mejor;
+}
+function listaSimb(sol, temaId){
+  const f = simbolosDe(sol.formula, temaId);
+  return f.length ? '<ul class="lsimb">' + f.map(r=>`<li><span class="sim">${esc(r[0])}</span> ${r[1]}${r[3]&&r[3]!=='—'?' <small>('+r[3]+')</small>':''}</li>`).join('') + '</ul>' : '';
+}
 function verTema(id){
   const t = tema(id); if(!t) return aprender();
   const i = TEMAS.indexOf(t);
@@ -149,7 +185,10 @@ function verTema(id){
   const checks = barajar(Q.filter(q=>q.t===id)).slice(0,4);
   const extraAb = AB.filter(a=>a.t===id);
   $app.innerHTML = `<small>Tema ${i+1} · Día ${t.dia}</small><h1>${t.t}</h1>
-  <div class="card"><h3>A. Qué es</h3><p>${t.que}</p><h3>B. Para qué sirve</h3><p>${t.para}</p><h3>C. Cómo funciona</h3>${t.como}
+  <div class="card"><h3>A. Qué es</h3><p>${t.que}</p><h3>B. Para qué sirve</h3><p>${t.para}</p></div>
+  ${simbHTML(id)}
+  ${id==='t14'?`<div class="card"><h3>Nomenclatura del hormigón y del acero</h3>${NOMEN_HTML}</div>`:''}
+  <div class="card"><h3>C. Cómo funciona</h3>${t.como}
   <details><summary>Explícamelo aún más fácil</summary><p>${t.alt}</p></details></div>
   <div class="card"><h3>D. Qué debo recordar</h3><ul>${t.recordar.map(r=>`<li>${r}</li>`).join('')}</ul></div>
   <div class="card"><h3>E. Fórmulas y tablas</h3>${t.formulas}</div>
@@ -158,6 +197,7 @@ function verTema(id){
   ${checks.length<3 && extraAb.length?'<div class="card" id="cab"></div>':''}
   <div class="fila"><button class="p" id="leido">${S.leidos[id]?'Tema marcado como estudiado ✓':'Marcar como estudiado'}</button>
   ${TEMAS[i+1]?`<a class="btn" href="#tema/${TEMAS[i+1].id}">Siguiente tema →</a>`:''}</div>`;
+  const dsimb = document.getElementById('simb'); if(dsimb) dsimb.ontoggle = () => { S.ui = S.ui||{}; S.ui.simb = dsimb.open; save(); };
   checks.forEach((q,k)=>testBox(document.getElementById('c'+k), q));
   if(document.getElementById('cab')) abiertaBox(document.getElementById('cab'), extraAb[0]);
   document.getElementById('leido').onclick = e => { S.leidos[id] = Date.now(); save(); e.target.textContent = 'Tema marcado como estudiado ✓'; };
@@ -195,7 +235,7 @@ function formulas(){
    ['Materiales','fcd = fck/1,5 ; fsd = fsk/1,15 ; Ed = 1,4·Ek','Antes de armar.']];
   $app.innerHTML = `<h1>Biblioteca de fórmulas</h1><p class="sub">Las marcadas «¡Obligatoria!» son las que la lista del profesor manda aprender.</p>
   <input id="busca" placeholder="Buscar (vuelco, pilote, empuje…)" style="width:100%;margin-bottom:14px">
-  <div id="lista">${f.map(x=>`<div class="card"><b>${x[0]}</b><div class="formula">${x[1]}</div><small>Cuándo: ${x[2]}</small></div>`).join('')}</div>`;
+  <div id="lista">${f.map(x=>{ const l = listaSimb({formula:x[1]}, mejorTema(x[1])); return `<div class="card"><b>${x[0]}</b><div class="formula">${x[1]}</div><small>Cuándo: ${x[2]}</small>${l?`<details class="simb" style="margin:10px 0 0;padding:8px 14px"><summary>Símbolos</summary>${l}</details>`:''}</div>`; }).join('')}</div>`;
   document.getElementById('busca').oninput = e => { const q = e.target.value.toLowerCase(); document.querySelectorAll('#lista .card').forEach(c => c.hidden = !c.textContent.toLowerCase().includes(q)); };
 }
 
@@ -255,7 +295,7 @@ function ejercicio(id, modo){
 }
 function guiado(z, id, sol, otro, ligaOtro){
   let k = 0, intentos = 0;
-  z.innerHTML = `<p><b>Datos:</b> ${sol.datos.join(' · ')}</p><p><b>Se pide:</b> ${sol.pide}</p><div class="formula">${sol.formula}</div><p><small>Por qué: ${sol.porque}</small></p><div id="ps"></div>`;
+  z.innerHTML = `<p><b>Datos:</b> ${sol.datos.join(' · ')}</p><p><b>Se pide:</b> ${sol.pide}</p><p><b>Por qué esta fórmula:</b> ${sol.porque}</p><details class="simb" open><summary>Símbolos que intervienen</summary>${listaSimb(sol, sol.tema)}</details><p><b>Fórmula:</b></p><div class="formula">${sol.formula}</div><div id="ps"></div>`;
   const ps = document.getElementById('ps');
   const paso = () => {
     const st = sol.pasos[k];
